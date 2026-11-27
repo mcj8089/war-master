@@ -1,0 +1,29 @@
+War Master — Game Info (English)
+================================
+
+Title:
+War Master — Build Your Army · Capture the Flag
+
+Category:
+Casual (Strategy · RTS · War · Lane Battle · 2D · Single-player vs CPU · Browser · Free)
+
+TAGS:
+Casual, Strategy, Real-Time Strategy, RTS, War, Lane Battle, Capture the Flag, Army, 2D, Single-player, Level-Based, Tower Offense, Browser Game, HTML5, Free-to-Play, No Download, Desktop and Mobile, Mouse Controls, Touch Controls
+
+Short Description:
+War Master is a lane-based real-time war game. You start with coins, you spend them on troops, and your army marches right across a 2400-pixel battlefield toward the enemy base. Train rifle recruits, machine-gun heavies, snipers, tanks and attack helicopters, keep your commander alive with his damage-cutting aura, and call in limited airstrikes and a single nuke. Push through 24 escalating battles, rank up from Recruit to General, and seize the enemy flag. Lose your base, lose your commander, and the run ends. Free in your browser.
+
+How to Play:
+The field is a side-scrolling lane. Your base sits on the left at x=140, the enemy base on the right at x=2260, and the enemy flag at x=2230. There is no base building, no resource gathering. Coins come in as you fight, every kill pays you 12 silver, and you spend them the moment they arrive.
+
+You are the commander. He walks forward at 4.2 units per second and projects a 150-pixel aura that cuts damage by 45% to any friendly unit inside it. Keep him near the front line and your troops take less; let him drift too far back and the vanguard dies. If the commander dies, the battle is lost.
+
+Five unit types, unlocked by rank. At rank one you only get the recruit — a 30-coin rifleman with 100 HP and 14 damage. Rank two unlocks the heavy, a 55-coin machine-gunner with 200 HP. Rank three unlocks the sniper, 45 coins, 80 HP, 60 damage at long range. Rank four brings the tank, 140 coins, 600 HP and 45 damage. Rank five unlocks the helicopter, 160 coins, 420 HP and 30 damage. Each unit walks right and auto-fires at the first enemy in range.
+
+Three battle skills, each with limited charges. Airstrike: two uses, 300-pixel radius, 70 damage — it softens a cluster, never clears it. Reinforce: two uses, drops fresh units. Nuke: one use per battle, 380-pixel radius, 300 damage — the single biggest button you own, and there is exactly one of them.
+
+Twenty-four levels. The first four are pure rifle grunts at a budget of 90 to 150 coins. Level five introduces enemy heavies. Level eight brings enemy snipers. Level eleven tanks roll in. Level sixteen helicopters join the enemy lineup. Level twenty-four is the finale: a 4000-HP boss with an 80-damage staff attack, and it awards five medals.
+
+Win condition is the flag. You cannot walk around the defenders and backdoor it: the flag has a 380-pixel guard radius, and as long as any enemy lives inside it, capture does not start. Once the guard ring is clear, a friendly unit has to sit within 96 pixels of the flag for 2.2 seconds straight. Lose your base, or lose your commander, and the run ends.
+
+Progress saves locally. Coins, ranks, medals and unlocked units wait where you left them. Free, no install, no account. Drop a recruit. Watch the line. Call the nuke when it matters.

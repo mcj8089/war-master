@@ -1,0 +1,181 @@
+/* =====================================================================
+ * WAR MASTER · 全局样式（军事金属 HUD / 面板 / 加载 / 教程 / 分享）
+ * 非极简线条占位（红线 8/12）；成套金属 + 皮革质感，带高光阴影。
+ * ===================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden; background: #0c0905;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #f3e3c4; -webkit-user-select: none; user-select: none; touch-action: none;
+}
+#game { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #0c0905; }
+#game canvas { display: block; image-rendering: auto; box-shadow: 0 0 40px rgba(0,0,0,.6); }
+
+#ui { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+#ui button, #ui input { pointer-events: auto; font-family: inherit; }
+
+/* ---------- 顶部 HUD ---------- */
+.wm-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 56px;
+  display: flex; align-items: center; gap: 10px; padding: 6px 12px;
+  background: linear-gradient(180deg, rgba(20,14,8,.92), rgba(20,14,8,.55) 70%, rgba(20,14,8,0));
+}
+.wm-chip {
+  display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px;
+  background: linear-gradient(180deg,#3a2c1a,#241a10); border: 1px solid #6b522e;
+  box-shadow: inset 0 1px 0 rgba(255,230,180,.15); font-weight: 800; color: #ffe7b0;
+}
+.wm-chip .wm-k { color: #c79a5a; font-size: 11px; letter-spacing: 1px; }
+.wm-rank img { width: 22px; height: 22px; }
+.wm-res { display: flex; gap: 12px; margin-left: 8px; }
+.wm-coin, .wm-medal { display: flex; align-items: center; gap: 4px; font-weight: 800; color: #f3e3c4; }
+.wm-coin img, .wm-medal img { width: 22px; height: 22px; }
+.wm-coin b { color: #dfe7ef; } .wm-medal b { color: #ffd76a; }
+.wm-top-right { margin-left: auto; display: flex; gap: 8px; }
+.wm-ico {
+  width: 38px; height: 38px; border-radius: 8px; cursor: pointer; color: #ffe7b0; font-size: 14px; font-weight: 800;
+  background: linear-gradient(180deg,#4a3722,#2a1d10); border: 1px solid #7a5c32; box-shadow: inset 0 1px 0 rgba(255,230,180,.18);
+}
+.wm-ico:hover { filter: brightness(1.12); }
+.wm-ico.off { color: #c87a6a; }
+.wm-share { background: linear-gradient(180deg,#2e6fae,#1d4a78); border-color: #4f97d8; }
+
+.wm-base { display: flex; align-items: center; gap: 8px; margin-left: 6px; }
+.wm-base-lbl { font-size: 11px; font-weight: 800; color: #c79a5a; letter-spacing: 1px; }
+.wm-bar { width: 180px; height: 14px; border-radius: 7px; background: #1a120a; border: 1px solid #5e4626; overflow: hidden; position: relative; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); }
+.wm-bar i { position: absolute; left: 0; top: 0; bottom: 0; display: block; width: 100%; transition: width .2s ease; }
+#wm-base-fill { background: linear-gradient(180deg,#5fd06a,#2f9e3e); }
+.wm-bar-cmd { width: 150px; }
+#wm-cmd-fill { background: linear-gradient(180deg,#67b6ff,#2f7fd6); }
+
+/* ---------- 指挥官血条（左下） ---------- */
+.wm-cmd { position: absolute; left: 12px; bottom: 96px; display: flex; align-items: center; gap: 8px; }
+.wm-cmd-lbl { font-size: 12px; font-weight: 800; color: #9fd0ff; letter-spacing: 1px; }
+
+/* ---------- 底部部署 + 技能 ---------- */
+.wm-bottom {
+  position: absolute; left: 0; right: 0; bottom: 0; min-height: 86px;
+  display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding: 8px 12px 12px;
+  background: linear-gradient(0deg, rgba(20,14,8,.92), rgba(20,14,8,0)); pointer-events: none;
+}
+.wm-deploy { display: flex; gap: 8px; pointer-events: auto; }
+.wm-dbtn {
+  width: 92px; height: 70px; border-radius: 10px; cursor: pointer; color: #f3e3c4; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: linear-gradient(180deg,#3c2c19,#221810); border: 2px solid #6b522e;
+  box-shadow: inset 0 2px 0 rgba(255,230,180,.15), 0 3px 0 #3a2a16, 0 6px 10px rgba(0,0,0,.4);
+}
+.wm-dbtn .wm-dicon { width: 30px; height: 30px; }
+.wm-dbtn b { font-size: 12px; font-weight: 800; color: #ffe7b0; }
+.wm-dbtn i { font-style: normal; font-size: 11px; color: #ffd76a; font-weight: 800; }
+.wm-dbtn:hover { filter: brightness(1.12); }
+.wm-dbtn:active { transform: translateY(2px); }
+.wm-dbtn.locked { filter: grayscale(.8) brightness(.6); cursor: not-allowed; }
+.wm-dbtn.locked::after { content: "🔒"; position: absolute; top: 4px; right: 6px; font-size: 12px; }
+.wm-dbtn.poor { border-color: #a8472e; }
+.wm-dbtn.poor i { color: #ff9a7a; }
+
+.wm-skills { display: flex; gap: 8px; pointer-events: auto; }
+.wm-sbtn {
+  width: 78px; height: 70px; border-radius: 10px; cursor: pointer; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: linear-gradient(180deg,#2f4a3a,#16271d); border: 2px solid #4f7a5e; color: #d7f0df;
+  box-shadow: inset 0 2px 0 rgba(220,255,235,.12), 0 3px 0 #1c3326, 0 6px 10px rgba(0,0,0,.4);
+}
+.wm-sbtn .wm-skey { position: absolute; top: 3px; left: 5px; font-size: 10px; font-weight: 900; color: #aef0c4; }
+.wm-sbtn .wm-sic { font-size: 20px; } .wm-sbtn .wm-slbl { font-size: 10px; font-weight: 700; }
+.wm-sbtn .wm-cd { position: absolute; left: 0; bottom: 0; width: 100%; height: 0%; background: rgba(0,0,0,.62); transition: height .15s linear; }
+.wm-sbtn:hover { filter: brightness(1.12); }
+.wm-sbtn.cd { cursor: progress; }
+.wm-sbtn.empty { opacity: .42; filter: grayscale(.65); }
+
+.wm-adbtn {
+  width: 88px; height: 70px; border-radius: 10px; cursor: pointer; color: #3a2406; font-weight: 800;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 22px;
+}
+.wm-adbtn span { font-size: 11px; font-weight: 800; }
+
+/* ---------- 教程 ---------- */
+.wm-tut { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(8,5,2,.55); pointer-events: auto; z-index: 30; }
+.wm-tut.show { animation: fade .25s ease; }
+.wm-tut-card {
+  width: min(440px, 86vw); padding: 22px 24px; border-radius: 14px; text-align: center;
+  background: linear-gradient(180deg,#33240f,#1c1409); border: 2px solid #7a5c32; color: #f3e3c4;
+  box-shadow: 0 12px 40px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,230,180,.15);
+}
+.wm-tut-card h3 { color: #ffe7b0; font-size: 22px; margin-bottom: 12px; letter-spacing: 1px; }
+.wm-tut-card p { font-size: 15px; margin: 8px 0; color: #e8d6b4; }
+.wm-tut-card b { color: #ffd76a; }
+
+/* ---------- 按钮通用 ---------- */
+.wm-btn-primary, .wm-btn-secondary, .wm-btn-share {
+  padding: 12px 18px; border-radius: 10px; cursor: pointer; font-weight: 800; font-size: 15px; color: #fff; min-width: 130px;
+  border: 2px solid rgba(0,0,0,.35); box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 3px 0 rgba(0,0,0,.4);
+}
+.wm-btn-primary { background: linear-gradient(180deg,#5fae4e,#2f7d2f); }
+.wm-btn-secondary { background: linear-gradient(180deg,#5a6b86,#2f3c52); }
+.wm-btn-share { background: linear-gradient(180deg,#2e6fae,#1d4a78); }
+.wm-btn-primary:hover, .wm-btn-secondary:hover, .wm-btn-share:hover { filter: brightness(1.12); }
+.wm-btn-primary:active, .wm-btn-secondary:active, .wm-btn-share:active { transform: translateY(2px); }
+.wm-btn-ad { padding: 12px 18px; border-radius: 10px; cursor: pointer; font-weight: 800; font-size: 15px; min-width: 130px; }
+
+/* ---------- 模态（结算 / 暂停 / 分享） ---------- */
+.wm-modal {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  background: rgba(8,5,2,.62); pointer-events: auto; z-index: 40; padding: 16px;
+}
+.wm-panel {
+  width: min(560px, 92vw); max-height: 92vh; overflow: auto; padding: 26px 24px; border-radius: 16px; text-align: center;
+  background-color: #241910; background-size: cover; background-position: center;
+  border: 3px solid #7a5c32; box-shadow: 0 18px 60px rgba(0,0,0,.7), inset 0 2px 0 rgba(255,230,180,.16);
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.wm-result-title { font-size: 40px; letter-spacing: 3px; font-family: Georgia, serif; }
+.wm-win .wm-result-title { color: #ffd76a; text-shadow: 0 2px 0 #6b3d12, 0 0 24px rgba(255,200,90,.5); }
+.wm-lose .wm-result-title { color: #ff7a6a; text-shadow: 0 2px 0 #5a1c12, 0 0 24px rgba(255,90,70,.45); }
+.wm-result-sub { color: #e8d6b4; font-size: 15px; }
+.wm-result-stats { display: flex; gap: 18px; font-weight: 800; color: #ffe7b0; align-items: center; }
+.wm-result-stats img { width: 26px; height: 26px; vertical-align: middle; }
+.wm-result-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+
+/* ---------- 分享面板 ---------- */
+.wm-share-card { gap: 12px; }
+.wm-share-card h2 { color: #ffe7b0; font-family: Georgia, serif; font-size: 28px; }
+.wm-nick { width: min(320px, 80%); padding: 10px 12px; border-radius: 8px; font-size: 15px; text-align: center;
+  background: #15100a; border: 2px solid #6b522e; color: #f3e3c4; }
+.wm-nick::placeholder { color: #8c7a5e; }
+.wm-share-plats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
+.wm-share-plat { padding: 10px 4px; font-size: 12px; }
+.wm-share-prev { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wm-share-prev img { width: min(280px, 70%); border-radius: 10px; border: 2px solid #6b522e; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.wm-share-hint { font-size: 12px; color: #b89a6e; }
+
+/* ---------- Toast ---------- */
+.wm-toast {
+  position: absolute; top: 70px; left: 50%; transform: translateX(-50%) translateY(-12px);
+  background: linear-gradient(180deg,#3a2c19,#241a10); border: 1px solid #7a5c32; color: #ffe7b0;
+  padding: 10px 18px; border-radius: 10px; font-weight: 800; opacity: 0; transition: all .25s ease; pointer-events: none; z-index: 50;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+.wm-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- 加载界面 ---------- */
+#loader { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #3a2614, #120c06 70%); transition: opacity .5s ease; }
+#loader.hide { opacity: 0; }
+.loader-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.loader-logo { width: 280px; max-width: 70vw; filter: drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
+.loader-ring { width: 64px; height: 64px; border-radius: 50%;
+  border: 6px solid rgba(255,210,140,.18); border-top-color: #ffd27a; animation: spin 1s linear infinite; }
+.loader-pct { font-weight: 900; color: #ffe7b0; font-size: 18px; letter-spacing: 1px; }
+.loader-tip { color: #c79a5a; font-size: 13px; letter-spacing: 1px; }
+.loader-lock { display: none; color: #ff9a7a; font-weight: 800; font-size: 14px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 横屏提示（小屏竖屏时） */
+@media (max-width: 720px) and (orientation: portrait) {
+  .wm-dbtn { width: 70px; height: 60px; } .wm-sbtn, .wm-adbtn { width: 64px; height: 60px; }
+  .wm-share-plats { grid-template-columns: repeat(3, 1fr); }
+}

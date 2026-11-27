@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>War Master — Build Your Army · Capture the Flag | pipygames.com</title>
+  <meta name="description" content="War Master: train troops, push the front line, and capture the enemy flag across 24 escalating battles. Play free on pipygames.com." />
+  <meta name="author" content="pipygames.com" />
+  <meta name="theme-color" content="#1a120b" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="War Master — Build Your Army · Capture the Flag" />
+  <meta property="og:description" content="Train troops, lead your commander, and seize the enemy flag across 24 battles. Free on pipygames.com." />
+  <meta property="og:url" content="https://pipygames.com/games/war-master/" />
+  <meta property="og:image" content="https://pipygames.com/games/war-master/poster.jpg" />
+  <meta property="og:site_name" content="pipygames.com" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="War Master — Build Your Army · Capture the Flag" />
+  <meta name="twitter:description" content="Train troops, lead your commander, and seize the enemy flag across 24 battles." />
+  <meta name="twitter:image" content="https://pipygames.com/games/war-master/poster.jpg" />
+
+  <link rel="canonical" href="https://pipygames.com/games/war-master/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231a120b'/><text y='13' x='2' font-size='12' fill='%23f4c542'>W</text></svg>" />
+  <link rel="preconnect" href="https://pipygames.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+
+  <!-- 线上依赖：Phaser 4.2.1（全局 window.Phaser）+ PipyGames SDK -->
+  <script src="https://pipygames.com/lib/phaser.4.2.1.min.js"></script>
+  <script src="https://pipygames.com/sdk/pipysdk.min.js" data-app-id="war-master"></script>
+
+  <!-- ESM 模块解析（config / src / sdk 别名） -->
+  <script type="importmap">
+  {
+    "imports": {
+      "config/": "./config/",
+      "src/": "./src/",
+      "sdk/": "./src/sdk/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 动态加载界面（pipygames.com + 动态进度环，禁止静态进度条） -->
+  <div id="loader">
+    <div class="loader-inner">
+      <img class="loader-logo" src="assets/images/ui/ui_loading_logo.png" alt="pipygames.com" />
+      <div class="loader-ring"></div>
+      <div class="loader-pct" id="loader-pct">0%</div>
+      <div class="loader-tip">WAR MASTER · loading…</div>
+      <div class="loader-lock">Redirect in <span id="loader-lock">3</span>s</div>
+    </div>
+  </div>
+
+  <div id="game"></div>
+  <div id="ui"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
